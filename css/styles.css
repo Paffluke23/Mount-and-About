@@ -1221,3 +1221,51 @@ a {
   }
 }
 
+/* HOMEPAGE: CATEGORIES AND JOE LION */
+
+.home-category-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+  padding: 30px 20px 40px;
+}
+
+/* LEFT COLUMN */
+
+.home-category-links {
+  width: 100%;
+}
+
+/* RIGHT COLUMN */
+
+.home-category-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.home-category-image img {
+  display: block;
+  width: 100%;
+  max-width: 550px;
+  height: auto;
+  border: 3px solid #075ca8;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* MOBILE VIEW */
+
+@media (max-width: 768px) {
+  .home-category-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 20px 10px;
+  }
+
+  .home-category-image img {
+    max-width: 100%;
+  }
+}
