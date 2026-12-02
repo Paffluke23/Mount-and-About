@@ -1127,88 +1127,96 @@ a {
   }
 }
 /* ==========================================
-   FIX HIGHLIGHT CARD ALIGNMENT
+   FINAL FIX - CENTER HIGHLIGHT CARDS
    ========================================== */
 
-/* Keep everything inside its container */
-* {
-  box-sizing: border-box;
+/* Keep category columns balanced */
+.category-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
 }
 
-/* Right-side highlight container */
+/* Blue border surrounding featured images */
 .highlights {
   width: 100%;
   min-width: 0;
   padding: 25px;
-  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 28px;
 }
 
-/* Center each highlight card */
-.highlight {
+/* Cream-colored featured cards */
+.highlights .highlight {
   width: 100%;
-  max-width: 100%;
-  margin: 0 auto 25px;
+  max-width: 420px;
+  min-width: 0;
+
+  margin: 0;
   padding: 15px;
+
+  background-color: #f7f4ec;
+  border: 1px solid #999;
+
   text-align: center;
 }
 
-/* Center images inside the cards */
-.highlight .art {
+/* White image background */
+.highlights .highlight .art {
   width: 100%;
+  height: 250px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+
+  margin: 0 auto 12px;
+  padding: 10px;
+
   background-color: #ffffff;
+  overflow: hidden;
 }
 
-/* Keep images centered and proportional */
-.highlight .art img {
+/* Actual images */
+.highlights .highlight .art img {
   display: block;
   width: 100%;
-  height: 300px;
+  height: 100%;
+  max-width: 100%;
+
   object-fit: contain;
   object-position: center;
 }
 
-/* Center the highlight text */
-.highlight strong {
+/* Featured image captions */
+.highlights .highlight strong {
   display: block;
-  text-align: center;
-  margin-top: 12px;
-}
-
-/* Center buttons */
-.highlight a {
-  display: inline-block;
+  margin-top: 10px;
   text-align: center;
 }
 
-/* Prevent grid columns from overflowing */
-.category-grid {
-  grid-template-columns:
-    minmax(0, 1fr)
-    minmax(0, 1fr);
-  gap: 40px;
-}
-
-.category-grid > * {
-  min-width: 0;
-}
-
-/* Mobile layout */
+/* Mobile adjustments */
 @media (max-width: 768px) {
   .category-grid {
     grid-template-columns: 1fr;
     gap: 25px;
-    padding: 20px;
+    padding: 20px 12px;
   }
 
   .highlights {
     padding: 15px;
   }
 
-  .highlight .art img {
+  .highlights .highlight {
+    max-width: 100%;
+  }
+
+  .highlights .highlight .art {
     height: 220px;
   }
 }
